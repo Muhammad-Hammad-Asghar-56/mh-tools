@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="robots" content="noindex,nofollow" />
+  <title>Repo Desk — GitHub operations</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="bulk.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar"><a class="wordmark" href="#">repo<span>desk</span><b> / codex</b></a><div class="session"><i></i><span id="sessionLabel">SESSION ONLY</span></div></header>
+    <div class="hero-grid"><section class="intro"><div class="eyebrow">GITHUB / REPOSITORY CONTROL</div><h1>Make the public list<br/><em>earn its space.</em></h1><p>Review repositories, change visibility, and clean up old projects. Every action is shown in the activity trail.</p></section>
+    <section class="connect panel"><div class="section-title"><span>01</span><div><h2>Connect GitHub</h2><p>Your token stays in this browser tab and goes directly to api.github.com.</p></div></div><form id="connectForm" class="connect-form"><label class="field"><span>PERSONAL ACCESS TOKEN</span><div class="token-wrap"><input id="token" type="password" placeholder="github_pat_…" autocomplete="off" required /><button id="toggleToken" type="button" class="text-button">SHOW</button></div></label><label class="field owner-field"><span>ACCOUNT / OWNER</span><input id="owner" value="Muhammad-Hammad-Asghar-56" autocomplete="off" required /></label><button class="primary" id="connectButton">CONNECT & FETCH <span>↗</span></button></form><p class="hint">Fine-grained token: repository metadata plus administration permission for visibility and delete actions. The token is cleared when you disconnect or close this page.</p></section></div>
+    <section id="workspace" class="workspace hidden">
+      <div class="repo-heading"><div class="section-title"><span>02</span><div><h2>Repositories <small id="repoCount">—</small></h2><p>Only repositories owned by the account above are shown.</p></div></div><div class="repo-tools"><label class="search"><span>⌕</span><input id="search" placeholder="Filter by name, description, language" /></label><button id="refresh" class="secondary">↻ Refresh</button><button id="disconnect" class="quiet">Disconnect</button></div></div>
+      <div class="bulk-bar"><label class="select-all"><input id="selectAll" type="checkbox"/><span>Select visible</span></label><span class="selected-count" id="selectedCount">0 selected</span><div class="bulk-actions"><label class="visibility-select"><span>Set selected to</span><select id="visibilityTarget"><option value="private">Private</option><option value="public">Public</option></select></label><button id="changeVisibility" class="secondary" disabled>Change visibility</button><button id="deleteSelected" class="bulk-delete" disabled>Delete selected</button></div></div>
+      <div class="table-wrap"><table><thead><tr><th class="check-heading"></th><th>REPOSITORY</th><th>DESCRIPTION</th><th>LANGUAGE</th><th>ACCESS</th><th>OPERATIONS</th></tr></thead><tbody id="repoRows"></tbody></table><div id="empty" class="empty hidden"><div class="empty-icon">◎</div><strong>No repositories match</strong><span>Clear the filter or refresh your list.</span></div></div>
+    </section>
+    <section class="activity panel"><div class="activity-head"><div class="section-title"><span>03</span><div><h2>Activity trail</h2><p>GitHub responses are recorded here as actions complete.</p></div></div><button id="clearLog" class="quiet">Clear log</button></div><div id="log" class="log"><div class="log-empty">Waiting for a GitHub operation.</div></div></section>
+    <footer><span>REPO DESK · LOCAL SESSION</span><span>Token held in memory · no server storage</span></footer>
+  </main>
+  <dialog id="deleteDialog"><form method="dialog" class="dialog-card"><div class="eyebrow danger-text">DESTRUCTIVE OPERATION</div><h2>Delete repository?</h2><p id="deleteWarning"></p><p class="confirm-note">This permanently removes the repository from GitHub.</p><div class="dialog-actions"><button id="cancelDelete" class="secondary" value="cancel">Cancel request</button><button id="confirmDelete" class="danger-button" value="default">Yes, delete</button></div></form></dialog>
+  <script src="app.js"></script>
+</body>
+</html>

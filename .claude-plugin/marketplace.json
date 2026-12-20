@@ -1,0 +1,11 @@
+{
+  "name": "mh-tools-marketplace",
+  "owner": { "name": "MH Tools" },
+  "plugins": [
+    {
+      "name": "repo-desk",
+      "source": "./",
+      "description": "Interactive GitHub repository manager with selection, visibility changes, and deletion."
+    }
+  ]
+}

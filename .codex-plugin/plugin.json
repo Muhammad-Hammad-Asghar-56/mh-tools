@@ -1,0 +1,7 @@
+{
+  "name": "repo-desk",
+  "version": "0.2.0",
+  "description": "Interactive GitHub repository manager with selection, visibility changes, and deletion.",
+  "skills": "./skills",
+  "mcpServers": "./mcp.json"
+}
