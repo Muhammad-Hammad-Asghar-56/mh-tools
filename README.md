@@ -10,12 +10,22 @@ Repo Desk is a shared MCP App for Claude and Codex. It opens a single repository
 - GitHub personal access token entered in the UI. It is sent only for the current MCP tool request and is not stored by the server.
 - Token access to the intended repositories. Listing needs repository metadata access; visibility and deletion need repository administration access.
 
+## One command install
+
+After the `mh-tools` npm package is published, users can run:
+
+```bash
+npx mh-tools install
+```
+
+The installer detects Claude Code and Codex, adds the GitHub marketplace, and installs Repo Desk in Claude Code. Codex currently requires one final selection in its Plugins Directory after the marketplace is added.
+
 ## Claude Code marketplace
 
-Add this folder as a plugin marketplace in Claude Code:
+Add this GitHub repository as a plugin marketplace in Claude Code:
 
 ```text
-/plugin marketplace add D:/mh-tools-marketplace
+/plugin marketplace add Muhammad-Hammad-Asghar-56/mh-tools
 /plugin install repo-desk@mh-tools-marketplace
 ```
 

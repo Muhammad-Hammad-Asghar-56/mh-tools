@@ -1,7 +1,11 @@
 {
-  "name": "repo-desk-mcp",
-  "version": "0.2.0",
-  "private": true,
+  "name": "mh-tools",
+  "version": "0.1.0",
+  "description": "Installer for the MH Tools marketplace and Repo Desk plugin.",
+  "license": "MIT",
+  "repository": { "type": "git", "url": "https://github.com/Muhammad-Hammad-Asghar-56/mh-tools.git" },
+  "bin": { "mh-tools": "bin/mh-tools.js" },
+  "files": ["bin/mh-tools.js", "plugin.json", ".codex-plugin/plugin.json", ".claude-plugin/plugin.json", ".mcp.json", "mcp.json", "mcp-server.js", "index.html", "app.js", "styles.css", "bulk.css", "skills/repo-desk/SKILL.md", "README.md", "PLUGIN_GUIDE.md"],
   "type": "module",
   "scripts": { "mcp": "node mcp-server.js", "web": "python -m http.server 8765 --bind 127.0.0.1" },
   "dependencies": {

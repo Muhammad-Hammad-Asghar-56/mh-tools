@@ -70,6 +70,17 @@ In Codex, add this repository as a local marketplace in the Plugins Directory, i
 
 Use the plugin’s own name for later plugins. After changing files, restart/reload the host or refresh the local marketplace to pick up the new version.
 
+## Add a one command npm installer
+
+Use a small npm package as the front door, following the `npx impeccable install` pattern:
+
+1. Give the package a public npm name, a `bin` entry, and an installer script. Keep the installer small; the GitHub repository remains the source of the marketplace catalog.
+2. In the installer, detect provider CLIs and run their marketplace commands. For Codex, use `codex plugin marketplace add owner/repo`. For Claude Code, add the marketplace and install `<plugin>@<marketplace>`.
+3. Point marketplace plugin sources at the published npm package so hosts fetch the plugin package and its dependencies without users cloning the repository.
+4. Test the package with `npm pack --dry-run`, publish a version with `npm publish --access public`, then verify a fresh `npx <package> install` on a machine that has the target CLI.
+
+Publishing needs an npm account authorized on the publishing machine. Do not put an npm token in the repository or installer.
+
 ## Before sharing a plugin
 
 - Include install steps and the required runtime in the plugin README.
